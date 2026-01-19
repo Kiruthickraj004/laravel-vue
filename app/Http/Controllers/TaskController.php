@@ -24,4 +24,14 @@ class TaskController extends Controller
         Task::findorFail($id)->delete();
         return response()->json(['message'=>'deleted']);
     }
+
+    public function update(Request $request, $id){
+        $request->validate([
+            'title' => 'required'
+        ]);
+
+        $task = Task::findorFail($id);
+        $task->update(['title' => $request->title]);
+        return $task;
+    }
 }
